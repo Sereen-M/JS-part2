@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Exercises</title>
+</head>
+
+<body>
+    <script>
+        // 1. Concatenation
+        let str1 = "Hello";
+        let str2 = "World";
+        let result = str1.concat(" ", str2);
+        document.write("1. " + result + "<br>");
+
+        // 2. Length
+        let text = "JavaScript";
+        let length = text.length;
+        document.write("2. " + length + "<br>");
+
+        // 3. Accessing characters
+        let word = "Programming";
+        let firstChar = word.charAt(0);
+        document.write("3. " + firstChar + "<br>");
+
+        // 4. Substrings
+        let sentence = "coding is fun";
+        let subStr = sentence.slice(0, 4);
+        document.write("4. " + subStr + "<br>");
+
+        // 5. Replacing characters
+        let animal = "cat";
+        let newAnimal = animal.replace("a", "e");
+        document.write("5. " + newAnimal + "<br>");
+
+        // 6. Uppercase and lowercase
+        let lang = "javascript";
+        let upperLang = lang.toUpperCase();
+        document.write("6. " + upperLang + "<br>");
+
+        // 7. Splitting strings
+        let fruitsStr = "apple,banana,orange";
+        let fruitsArr = fruitsStr.split(",");
+        document.write("7. [" + fruitsArr + "]<br>");
+
+        // 8. Joining arrays
+        let wordsArr = ["hello", "world"];
+        let joinedStr = wordsArr.join(" ");
+        document.write("8. " + joinedStr + "<br>");
+
+        // 9. Trimming whitespace
+        let spacedStr = "  hello world  ";
+        let trimmedStr = spacedStr.trim();
+        document.write("9. " + trimmedStr + "<br>");
+
+        // 10. Searching for substrings
+        let fullText = "hello world";
+        let found = fullText.includes("world");
+        document.write("10. " + found + "<br>");
+
+        // 11. Reversing a string
+        let original = "hello";
+        let reversed = original.split("").reverse().join("");
+        document.write("11. " + reversed + "<br>");
+
+        // 12. Counting occurrences
+        let wordEle = "elephant";
+        let count = wordEle.split("e").length - 1;
+        document.write("12. " + count + "<br>");
+
+        // 13. Checking for palindromes
+        let palStr = "racecar";
+        let isPal = palStr === palStr.split("").reverse().join("");
+        document.write("13. " + isPal + "<br>");
+
+        // 14. Converting case
+        let phrase = "hello world";
+        let titleCase = phrase.split(" ").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+        document.write("14. " + titleCase + "<br>");
+
+        // 15. Formatting strings
+        let num = 1234.5678;
+        let formatted = num.toFixed(2);
+        document.write("15. " + formatted + "<br>");
+
+        // 16. Extracting numbers
+        let mixedStr = "There are 3 apples and 2 oranges";
+        let numbersArr = mixedStr.match(/\d/g);
+        document.write("16. [" + numbersArr + "]<br>");
+
+        // 17. Validating email
+        let email = "example@email.com";
+        let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        let isValid = emailRegex.test(email);
+        document.write("17. " + isValid + "<br>");
+
+        // 18. Censoring words
+        let mainSentence = "This is a bad word";
+        let resultStr = mainSentence.replaceAll("bad", "good");
+        document.write("18. " + resultStr + "<br>");
+
+        // 19. Removing duplicates
+        let duplicateStr = "aabbc";
+        let uniqueStr = [...new Set(duplicateStr)].join("");
+        document.write("19. " + uniqueStr + "<br>");
+
+        // 20. Sorting characters
+        let unsortedStr = "hello";
+        let sortedStr = unsortedStr.split("").sort().join("");
+        document.write("20. " + sortedStr + "<br>");
+
+        // 21. Checking for anagrams
+        let strA = "listen";
+        let strB = "silent";
+        function isAnagram(s1, s2) {
+            let format = s => s.split("").sort().join("");
+            return format(s1) === format(s2);
+        }
+        document.write("21. " + isAnagram(strA, strB) + "<br>");
+
+        // 22. Reverse Words in a Sentence
+        function reverseWords(sentence) {
+            return sentence.split(" ").reverse().join(" ");
+        }
+        document.write("22. " + reverseWords("The quick brown fox") + "<br>");
+
+        // 23. Find the Longest Word
+        function findLongestWord(sentence) {
+            let words = sentence.split(" ");
+            let longest = words.reduce((a, b) => b.length > a.length ? b : a);
+            return longest;
+        }
+        document.write("23. " + findLongestWord("Web development is fascinating") + "<br>");
+
+        // 24. Palindrome Check
+        function isComplexPalindrome(str) {
+            let cleanStr = str.toLowerCase().replace(/[^a-z0-9]/g, "");
+            return cleanStr === cleanStr.split("").reverse().join("");
+        }
+        document.write("24. " + isComplexPalindrome("A man, a plan, a canal, Panama!") + "<br>");
+
+        // 25. Character Frequency
+        function charFrequency(str) {
+            let frequency = {};
+            str.split("").forEach(char => {
+                frequency[char] = (frequency[char] || 0) + 1;
+            });
+            return frequency;
+        }
+        document.write("25. " + JSON.stringify(charFrequency("mississippi")) + "<br>");
+
+        // 26. Replace Vowels with Numbers
+        function replaceVowels(str) {
+            let vowelsMap = { 'a': '1', 'e': '2', 'i': '3', 'o': '4', 'u': '5', 'A': '1', 'E': '2', 'I': '3', 'O': '4', 'U': '5' };
+            return str.replace(/[aeiouAEIOU]/g, char => vowelsMap[char]);
+        }
+        document.write("26. " + replaceVowels("Hello World") + "<br>");
+
+    </script>
+</body>
+
+</html>
