@@ -12,7 +12,7 @@
         // 1. Concatenation
         let str1 = "Hello";
         let str2 = "World";
-        let result = str1.concat(" ", str2);
+        let result = str1 + " " + str2;
         document.write("1. " + result + "<br>");
 
         // 2. Length
@@ -47,7 +47,7 @@
 
         // 8. Joining arrays
         let wordsArr = ["hello", "world"];
-        let joinedStr = wordsArr.join(" ");
+        let joinedStr = wordsArr[0] + " " + wordsArr[1];
         document.write("8. " + joinedStr + "<br>");
 
         // 9. Trimming whitespace
@@ -67,7 +67,12 @@
 
         // 12. Counting occurrences
         let wordEle = "elephant";
-        let count = wordEle.split("e").length - 1;
+        let count = 0;
+        for (let i = 0; i < wordEle.length; i++) {
+            if (wordEle[i] === "e") {
+                count++;
+            }
+        }
         document.write("12. " + count + "<br>");
 
         // 13. Checking for palindromes
@@ -77,23 +82,34 @@
 
         // 14. Converting case
         let phrase = "hello world";
-        let titleCase = phrase.split(" ").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+        let words = phrase.split(" ");
+        for (let i = 0; i < words.length; i++) {
+            words[i] = words[i].charAt(0).toUpperCase() + words[i].slice(1);
+        }
+        let titleCase = words.join(" ");
         document.write("14. " + titleCase + "<br>");
 
         // 15. Formatting strings
-        let num = 1234.5678;
-        let formatted = num.toFixed(2);
-        document.write("15. " + formatted + "<br>");
+        let num = "1234.5678";
+        let parts = num.split(".");
+        document.write("15. " + parts[0] + "." + parts[1].slice(0, 2) + "<br>");
 
         // 16. Extracting numbers
         let mixedStr = "There are 3 apples and 2 oranges";
-        let numbersArr = mixedStr.match(/\d/g);
-        document.write("16. [" + numbersArr + "]<br>");
+        let numbers = [];
+        for (let i = 0; i < mixedStr.length; i++) {
+            if (mixedStr[i] >= "0" && mixedStr[i] <= "9") {
+                numbers.push(mixedStr[i]);
+            }
+        }
+        document.write("16. " + numbers + "<br>");
 
         // 17. Validating email
         let email = "example@email.com";
-        let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        let isValid = emailRegex.test(email);
+        let isValid = false;
+        if (email.includes("@") && email.includes(".")) {
+            isValid = true;
+        }
         document.write("17. " + isValid + "<br>");
 
         // 18. Censoring words
@@ -103,7 +119,12 @@
 
         // 19. Removing duplicates
         let duplicateStr = "aabbc";
-        let uniqueStr = [...new Set(duplicateStr)].join("");
+        let uniqueStr = "";
+        for (let i = 0; i < duplicateStr.length; i++) {
+            if (!uniqueStr.includes(duplicateStr[i])) {
+                uniqueStr += duplicateStr[i];
+            }
+        }
         document.write("19. " + uniqueStr + "<br>");
 
         // 20. Sorting characters
@@ -115,8 +136,9 @@
         let strA = "listen";
         let strB = "silent";
         function isAnagram(s1, s2) {
-            let format = s => s.split("").sort().join("");
-            return format(s1) === format(s2);
+            let first = s1.split("").sort().join("");
+            let second = s2.split("").sort().join("");
+            return first === second;
         }
         document.write("21. " + isAnagram(strA, strB) + "<br>");
 
@@ -129,34 +151,57 @@
         // 23. Find the Longest Word
         function findLongestWord(sentence) {
             let words = sentence.split(" ");
-            let longest = words.reduce((a, b) => b.length > a.length ? b : a);
+            let longest = words[0];
+            for (let i = 1; i < words.length; i++) {
+                if (words[i].length > longest.length) {
+                    longest = words[i];
+                }
+            }
             return longest;
         }
         document.write("23. " + findLongestWord("Web development is fascinating") + "<br>");
 
+
         // 24. Palindrome Check
-        function isComplexPalindrome(str) {
-            let cleanStr = str.toLowerCase().replace(/[^a-z0-9]/g, "");
-            return cleanStr === cleanStr.split("").reverse().join("");
+        function isPalindrome(str) {
+            let lowerStr = str.toLowerCase();
+            let cleanStr = "";
+            for (let i = 0; i < lowerStr.length; i++) {
+                if (lowerStr[i] >= 'a' && lowerStr[i] <= 'z') {
+                    cleanStr += lowerStr[i];
+                }
+            }
+            let reversedStr = cleanStr.split("").reverse().join("");
+            return cleanStr === reversedStr;
         }
-        document.write("24. " + isComplexPalindrome("A man, a plan, a canal, Panama!") + "<br>");
+        let inputStr = "A man, a plan, a canal, Panama!";
+        document.write("24. " + isPalindrome(inputStr) + "<br>");
+
 
         // 25. Character Frequency
-        function charFrequency(str) {
-            let frequency = {};
-            str.split("").forEach(char => {
-                frequency[char] = (frequency[char] || 0) + 1;
-            });
-            return frequency;
+        function countCharacters(str) {
+            let counts = {};
+            for (let char of str) {
+                counts[char] = (counts[char] || 0) + 1;
+            }
+            return counts;
         }
-        document.write("25. " + JSON.stringify(charFrequency("mississippi")) + "<br>");
+        let input = "mississippi";
+        console.log("25. " + countCharacters(input) + "<br>");
+
 
         // 26. Replace Vowels with Numbers
         function replaceVowels(str) {
-            let vowelsMap = { 'a': '1', 'e': '2', 'i': '3', 'o': '4', 'u': '5', 'A': '1', 'E': '2', 'I': '3', 'O': '4', 'U': '5' };
-            return str.replace(/[aeiouAEIOU]/g, char => vowelsMap[char]);
+            str = str.replaceAll('a', '1').replaceAll('A', '1');
+            str = str.replaceAll('e', '2').replaceAll('E', '2');
+            str = str.replaceAll('i', '3').replaceAll('I', '3');
+            str = str.replaceAll('o', '4').replaceAll('O', '4');
+            str = str.replaceAll('u', '5').replaceAll('U', '5');
+            return str;
         }
-        document.write("26. " + replaceVowels("Hello World") + "<br>");
+        let inputr = "Hello World";
+        document.write("26. " +replaceVowels(inputr)+ "<br>"); 
+
 
     </script>
 </body>
